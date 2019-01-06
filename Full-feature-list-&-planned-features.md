@@ -47,3 +47,24 @@ Automatically generates optimized formatters for your types! No attributes or an
 
 - Some common type missing? Report it and I'll most likely add a formatter for it
 - Planned: Will include an (optional!) set of formatters for Unity3D objects
+
+
+
+# Planned features
+- [ ] "Serialization Constructors" for immutable collections (also supporting private static methods for construction)
+- [ ] Performance comparisons beyond simple micro benchmarks
+- [ ] Better exceptions (actual exception types instead of the generic `Exception`)
+- [ ] Wider range of unit tests instead of manual test cases / debug asserts
+- [ ] Use [FastExpressionCompiler](https://github.com/dadhi/FastExpressionCompiler) when all its bugs are fixed
+- [ ] Optional set of formatters for Unity3D
+- [ ] Override formatter per-member (aka `[Formatter(...)]` attribute)
+- [ ] Built-in LZ4 and GZip(Zlib) support, including support for Sync-Flush (especially useful for networking scenarios)
+
+### Done
+- [x] Handling for `readonly` fields
+- [x] .NET standard build target
+- [x] Making Ceras available as a nuget package
+- [x] Automatic release builds
+- [x] Automatic version tolerance can now be enabled through config. `config.VersionTolerance = VersionTolerance.AutomaticEmbedded;`. More options will follow in the future including manual version tolerance if you want to go the extra mile to optimize your code. 
+- [x] Ceras supports fields **and properties** now, checkout the `tutorial.cs` file to see all the ways to configure what gets serialized
+
