@@ -51,6 +51,7 @@ Automatically generates optimized formatters for your types! No attributes or an
 
 
 # Planned features
+- [ ] Some sort of log that tells you exactly what members are included in the serialization and why, and why the excluded ones are excluded, and what Ceras has tried to determine inclusion/exclusion. Maybe something like `ceras.GetMemberInclusionLog(typeof(MyType));`
 - [ ] "Serialization Constructors" for immutable collections (also supporting private static methods for construction)
 - [ ] Performance comparisons beyond simple micro benchmarks
 - [ ] Better exceptions (actual exception types instead of the generic `Exception`)
@@ -59,6 +60,7 @@ Automatically generates optimized formatters for your types! No attributes or an
 - [ ] Optional set of formatters for Unity3D
 - [ ] Override formatter per-member (aka `[Formatter(...)]` attribute)
 - [ ] Built-in LZ4 and GZip(Zlib) support, including support for Sync-Flush (especially useful for networking scenarios)
+
 
 ### Done
 - [x] Handling for `readonly` fields
