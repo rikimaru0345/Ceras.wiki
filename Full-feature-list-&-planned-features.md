@@ -51,15 +51,25 @@ Automatically generates optimized formatters for your types! No attributes or an
 
 
 # Planned features
+This list is quite long, I put pretty much every idea I have here (or ideas suggested by the community).
+If you urgently need any of those just let me know.
+Entries are in no particular order.
+
 - [ ] Some sort of log that tells you exactly what members are included in the serialization and why, and why the excluded ones are excluded, and what Ceras has tried to determine inclusion/exclusion. Maybe something like `ceras.GetMemberInclusionLog(typeof(MyType));`
 - [ ] "Serialization Constructors" for immutable collections (also supporting private static methods for construction)
 - [ ] Performance comparisons beyond simple micro benchmarks
-- [ ] Better exceptions (actual exception types instead of the generic `Exception`)
+- [ ] Better exceptions (specific types per for each exception so they can be individually caught)
 - [ ] Wider range of unit tests instead of manual test cases / debug asserts
 - [ ] Use [FastExpressionCompiler](https://github.com/dadhi/FastExpressionCompiler) when all its bugs are fixed
 - [ ] Optional set of formatters for Unity3D
 - [ ] Override formatter per-member (aka `[Formatter(...)]` attribute)
 - [ ] Built-in LZ4 and GZip(Zlib) support, including support for Sync-Flush (especially useful for networking scenarios)
+- [ ] Serialize/Deserialize callbacks. When a user-object has a `OnSerialize()` or `OnDeserialize()` method Ceras should call it. Or maybe support any sort of method with some attribute that users can place? 
+- [ ] It would be really cool to support the "capacity-constructor" for List<>, Dictionary<> etc... Shouldn't even be that hard to do and improve performance somewhat when dealing with large collections.
+- [ ] VersionTolerance could be optimized a bit (if anyone even needs that). We could have settings for the field-size-prefix; or maybe also allow changing the type of a field/property and allow the user to provide some sort of converter. We could also embed a hash per schema and skip reading it when we already have that schema (which improves reading speed)
+- [ ] Allow specifying something like [MaxStringLength(...)] or so for strings and all collections to protect against malicious data (probably interesting for networking scenarios).
+- [ ] Allow overriding the used formatter per field. Not sure in what situations that'd be useful though, so not very high on the priority list...
+- [ ] 
 
 
 ### Done
