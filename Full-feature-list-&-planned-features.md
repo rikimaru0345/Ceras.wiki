@@ -30,7 +30,7 @@
 - Can be used as an extremely efficient binary network protocol
 - Can generate a checksum of all types, fields, attributes, ... which can be used to ensure binary compatability (very useful for networking where you want to check if the server/client are using the same protocol...)
 - Very easy to add new "Formatters" (the things that the serializer uses to actually read/write an object)
-- Various Attributes like `[Config]`, `[Ignore]`, `[Include]`
+- Easy configuration of your own types through attributes (`[MemberConfig]`, `[Ignore]`, `[Include]`, ...)
 - Version tolerance. Supports all changes: adding new / renaming / reordering / deleting members.
 - Ceras can handle `readonly` fields in various ways. Ceras can change the contents of objects in readonly fields without having to change the reference in the field itself (aka 'populate' with data). Or it can force-overwrite readonly fields if you really want to (using reflection).
 - Good exceptions: All exceptions Ceras throws contain reasons why something went wrong and what to do about it. 
