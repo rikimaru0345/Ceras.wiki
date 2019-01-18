@@ -40,13 +40,15 @@
 #### Built-in types
 Built-in support for many commonly used .NET types:
 - Primitives(`int`, `string`, ...), `Enum`
-- All `ICollection<>` so `List<>`, `Dictionary<,>`, ... 
-- Pretty much all commonly used BCL types: `decimal`, `DateTime`, `TimeSpan`, `DateTimeOffset`, `Guid`, `Array[]`, `KeyValuePair<,>`, `Nullable<>`, `BitVector32`, `BigInteger`
-
-Automatically generates optimized formatters for your types! No attributes or anything needed, everything fully automatic.
+- Any type that implements `ICollection<>`: so `List<>`, `Dictionary<,>`, ... 
+- Pretty much all commonly used BCL types: `decimal`, `DateTime`, `TimeSpan`, `DateTimeOffset`, `Guid`, `Array[]`, `KeyValuePair<,>`, `Nullable<>`, `BitVector32`, `BigInteger`, many more...
+- Full support for generic types
+- Can serialize `Type` itself and all derivatives of `MemberInfo` (`MethodInfo`, `MethodBase`, ...)
+- Serializes any `delegate`, `MulticastDelegate`, `System.Action<...>`, `System.Func<...>`, `event` ([with some obvious limitations](https://github.com/rikimaru0345/Ceras/issues/11))
+- All other types are automatically supported: Ceras generates an optimized formatter at runtime for each unknown type it encounters automatically!
 
 - Some common type missing? Report it and I'll most likely add a formatter for it
-- Planned: Will include an (optional!) set of formatters for Unity3D objects
+- Planned: Will include an (optional) set of formatters for Unity3D objects
 
 
 
