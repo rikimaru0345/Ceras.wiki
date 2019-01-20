@@ -48,7 +48,7 @@ Built-in support for many commonly used .NET types:
 - All other types are automatically supported: Ceras generates an optimized formatter at runtime for each unknown type it encounters automatically!
 
 - Some common type missing? Report it and I'll most likely add a formatter for it
-- Planned: Will include an (optional) set of formatters for Unity3D objects
+- Planned: Will include an (optional) set of formatters for Unity3D objects (almost done)
 
 
 
@@ -63,7 +63,7 @@ Entries are in no particular order.
 - [ ] Better exceptions (specific types per for each exception so they can be individually caught)
 - [ ] Wider range of unit tests instead of manual test cases / debug asserts
 - [ ] Use [FastExpressionCompiler](https://github.com/dadhi/FastExpressionCompiler) when all its bugs are fixed
-- [ ] Optional set of formatters for Unity3D
+- [ ] Optional set of formatters for Unity3D (almost done)
 - [ ] Override formatter per-member (aka `[Formatter(...)]` attribute)
 - [ ] Built-in LZ4 and GZip(Zlib) support, including support for Sync-Flush (especially useful for networking scenarios)
 - [ ] Serialize/Deserialize callbacks. When a user-object has a `OnSerialize()` or `OnDeserialize()` method Ceras should call it. Or maybe support any sort of method with some attribute that users can place? 
@@ -71,6 +71,8 @@ Entries are in no particular order.
 - [ ] VersionTolerance could be optimized a bit (if anyone even needs that). We could have settings for the field-size-prefix; or maybe also allow changing the type of a field/property and allow the user to provide some sort of converter. We could also embed a hash per schema and skip reading it when we already have that schema (which improves reading speed)
 - [ ] Allow specifying something like [MaxStringLength(...)] or so for strings and all collections to protect against malicious data (probably interesting for networking scenarios).
 - [ ] Allow overriding the used formatter per field. Not sure in what situations that'd be useful though, so not very high on the priority list...
+- [ ] Maybe use Span<> instead of byte arrays, is it possible/compatible with EnsureCapacity?
+- [ ] Use array pool, create a new api to help total beginners by managing buffers for them?
 - [ ] 
 
 
