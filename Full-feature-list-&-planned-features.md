@@ -8,12 +8,12 @@
 - Can serialize objects into parts as "ExtenalObjects" (very useful for usage with databases)
 
 #### Other Features
-- Can serialize Fields and Properties (Check out the [**Tutorial**](https://github.com/rikimaru0345/Ceras/blob/master/LiveTesting/Tutorial.cs) to see all the different configuration options)
+- Can serialize Fields, Properties, and even `readonly` fields (Check out the [**Tutorial**](https://github.com/rikimaru0345/Ceras/blob/master/samples/LiveTesting/Tutorial.cs) to see all the different configuration options, and [Feature Demos/Tests](https://github.com/rikimaru0345/Ceras/blob/master/samples/LiveTesting/Program.cs) for readonly handling (check the ReadonlyTest() method) )
   - `ShouldSerialize` Callback > Member-Attribute > Class-Attribute > Global Default
-- No need to place attributes on members
-  - Serialization is completely "stable", since members are sorted by more than just field-name, type-name, ...
+- No need to place attributes on members to make member-ordering "stable" across platforms!
+  - Fields/Props are ordered by a combination of name + type-name + declaring type name + element type + ... which means you **never** have to manually add something like `[Order]` or `[Key]` attributes to your classes.
 - Efficient:
-  - By default no versioning-, type- or other meta-data is written, only what is strictly needed.
+  - By default no type-, versioning-, or other meta-data is written, only what is strictly needed.
   - Utilizes both VarInt & Zig-Zag encoding (example: values up to 128 only take 1 byte instead of 4...)
   - Encodes type-information in 0 or 1 byte in most cases
    - If the type already matches no types are written at all (vast majority of cases)
@@ -27,7 +27,7 @@
   - Recycles serialization buffers (just pass in the buffer by ref)
 - Can overwrite objects you already have (by using the `Deserialize(ref existingObject)` method). Works even when an object already contains references to wrong types, Ceras will optionally use your `DiscardObject`-Method then. (can be used to eliminate allocations/GC pressure).
 - Advanced caching settings to remember objects and typing information over multiple serialization calls to save even more space
-- Can be used as an extremely efficient binary network protocol
+- Can be used as [a very efficient binary network protocol](https://www.rikidev.com/networking-with-ceras-part-1/)
 - Can generate a checksum of all types, fields, attributes, ... which can be used to ensure binary compatability (very useful for networking where you want to check if the server/client are using the same protocol...)
 - Very easy to add new "Formatters" (the things that the serializer uses to actually read/write an object)
 - Easy configuration of your own types through attributes (`[MemberConfig]`, `[Ignore]`, `[Include]`, ...)
