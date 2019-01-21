@@ -2,7 +2,8 @@
 # Features
 
 ### Major Features
-- Extremely fast, very small binary output (speed head-to-head with [MessagePackCSharp](https://github.com/neuecc/MessagePack-CSharp#messagepack-for-c-net-net-core-unity-xamarin))
+- Extremely fast: Ceras competes head-to-head with [MessagePackCSharp](https://github.com/neuecc/MessagePack-CSharp#messagepack-for-c-net-net-core-unity-xamarin))
+- Very small binary output (equal or smaller than MessagePack)
 - *Full* support for circular references
 - *Full* support for polymorphism / inheritance / interfaces
 - Can serialize objects into parts as "ExtenalObjects" (very useful for usage with databases)
