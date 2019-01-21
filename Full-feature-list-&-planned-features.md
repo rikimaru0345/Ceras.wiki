@@ -18,7 +18,7 @@
   - Encodes type-information in 0 or 1 byte in most cases
    - If the type already matches no types are written at all (vast majority of cases)
    - KnownTypes are encoded as 1 byte
-   - Ceras dynamically learns new/unknown types while serializing. New types are written once in compressed form, thus automatically becoming a known type.
+   - Ceras can dynamically learns new/unknown types while serializing (if you allow it). New types are written once in compressed form, thus automatically becoming a known type.
    - No slowdown through type lookups! (except for polymorphic types of course)
 - Can serialize in parts. You want to save your `Monster`, `Spell`, and `Player` objects each into their own file, but they all reference each other in many ways? No problem at all! Ceras can automatically split and reassemble entire object-graphs for you. And it's pretty easy: see `IExternalRootObject`
 - No allocations
