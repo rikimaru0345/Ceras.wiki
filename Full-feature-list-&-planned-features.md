@@ -2,8 +2,8 @@
 # Features
 
 ### Major Features
-- Very fast, very small binary output
-- *Full* support for circular references (including object caching)
+- Extremely fast, very small binary output (speed head-to-head with [MessagePackCSharp](https://github.com/neuecc/MessagePack-CSharp#messagepack-for-c-net-net-core-unity-xamarin))
+- *Full* support for circular references
 - *Full* support for polymorphism / inheritance / interfaces
 - Can serialize objects into parts as "ExtenalObjects" (very useful for usage with databases)
 
@@ -29,19 +29,19 @@
 - Advanced caching settings to remember objects and typing information over multiple serialization calls to save even more space
 - Can be used as [a very efficient binary network protocol](https://www.rikidev.com/networking-with-ceras-part-1/)
 - Can generate a checksum of all types, fields, attributes, ... which can be used to ensure binary compatability (very useful for networking where you want to check if the server/client are using the same protocol...)
-- Very easy to add new "Formatters" (the things that the serializer uses to actually read/write an object)
+- [Very easy to add new Formatters](https://www.rikidev.com/extending-ceras-with-a-custom-formatter/)
+  - Ceras has its own DI system to make writing a custom formatter as smooth as possible, simply declare a `public IFormatter<Bla> BlaFormatter;` and Ceras will automatically inject it.
 - Easy configuration of your own types through attributes (`[MemberConfig]`, `[Ignore]`, `[Include]`, ...)
-- Version tolerance. Supports all changes: adding new / renaming / reordering / deleting members.
-- Ceras can handle `readonly` fields in various ways. Ceras can change the contents of objects in readonly fields without having to change the reference in the field itself (aka 'populate' with data). Or it can force-overwrite readonly fields if you really want to (using reflection).
-- Good exceptions: All exceptions Ceras throws contain reasons why something went wrong and what to do about it. 
+- Fully automatic version tolerance. Simply turn on `.VersionTolerance` in the settings to let Ceras embedd schema information, so when you change your objects, Ceras can still load older data. Supports all changes: adding / renaming / reordering / deleting members.
 - Ceras is fully "reentrant" meaning that the same serializer-instance can start a new nested serialization while the other one is still in progress. Very useful when dealing with `IExternalRootObject`s (simplifies your code a lot).
 - Support for readonly fields: Just set `ReadonlyFieldHandling.Members` and Ceras will populate the contents of objects in readonly fields. Or set `ReadonlyFieldHandling.ForcedOverwrite` to overwrite readonly field itself as well (using reflection). (Default is `Off` because readonly fields are very rarely serialized)
+- Helpful exceptions: All exceptions Ceras throws contain reasons why something went wrong and what to do about it. 
 
 #### Built-in types
 Built-in support for many commonly used .NET types:
 - Primitives(`int`, `string`, ...), `Enum`
 - Any type that implements `ICollection<>`: so `List<>`, `Dictionary<,>`, ... 
-- Pretty much all commonly used BCL types: `decimal`, `DateTime`, `TimeSpan`, `DateTimeOffset`, `Guid`, `Array[]`, `KeyValuePair<,>`, `Nullable<>`, `BitVector32`, `BigInteger`, many more...
+- Pretty much all commonly used BCL types: `decimal`, `DateTime`, `TimeSpan`, `DateTimeOffset`, `Guid`, `Array[]`, `KeyValuePair<,>`, `Nullable<>`, `BitVector32`, `BigInteger`, `Tuple<>`, `ValueTuple<>`, many more...
 - Full support for generic types
 - Can serialize `Type` itself and all derivatives of `MemberInfo` (`MethodInfo`, `MethodBase`, ...)
 - Serializes any `delegate`, `MulticastDelegate`, `System.Action<...>`, `System.Func<...>`, `event` ([with some obvious limitations](https://github.com/rikimaru0345/Ceras/issues/11))
@@ -73,7 +73,7 @@ Entries are in no particular order.
 - [ ] Allow overriding the used formatter per field. Not sure in what situations that'd be useful though, so not very high on the priority list...
 - [ ] Maybe use Span<> instead of byte arrays, is it possible/compatible with EnsureCapacity?
 - [ ] Use array pool, create a new api to help total beginners by managing buffers for them?
-- [ ] 
+- [ ] Improved string encoding performance
 
 
 ### Done
