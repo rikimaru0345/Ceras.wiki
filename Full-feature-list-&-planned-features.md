@@ -1,14 +1,14 @@
 
 # Features
 
-### Major Features
+## Major Features
 - Extremely fast: Ceras competes head-to-head with [MessagePackCSharp](https://github.com/neuecc/MessagePack-CSharp#messagepack-for-c-net-net-core-unity-xamarin)
 - Very small binary output (equal or smaller than MessagePack)
 - *Full* support for circular references
 - *Full* support for polymorphism / inheritance / interfaces
 - Can serialize objects into parts as "ExtenalObjects" (very useful for usage with databases)
 
-#### Other Features
+## Other Features
 - Can serialize Fields, Properties, and even `readonly` fields (Check out the [**Tutorial**](https://github.com/rikimaru0345/Ceras/blob/master/samples/LiveTesting/Tutorial.cs) to see all the different configuration options, and [Feature Demos/Tests](https://github.com/rikimaru0345/Ceras/blob/master/samples/LiveTesting/Program.cs) for readonly handling (check the ReadonlyTest() method) )
   - `ShouldSerialize` Callback > Member-Attribute > Class-Attribute > Global Default
 - No need to place attributes on members to make member-ordering "stable" across platforms!
@@ -38,7 +38,7 @@
 - Support for readonly fields: Just set `ReadonlyFieldHandling.Members` and Ceras will populate the contents of objects in readonly fields. Or set `ReadonlyFieldHandling.ForcedOverwrite` to overwrite readonly field itself as well (using reflection). (Default is `Off` because readonly fields are very rarely serialized)
 - Helpful exceptions: All exceptions Ceras throws contain reasons why something went wrong and what to do about it. 
 
-#### Built-in types
+# Built-in types
 Built-in support for many commonly used .NET types:
 - Primitives(`int`, `string`, ...), `Enum`
 - Any type that implements `ICollection<>`: so `List<>`, `Dictionary<,>`, ... 
