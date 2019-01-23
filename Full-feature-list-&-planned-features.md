@@ -3,7 +3,7 @@
 
 ## Major Features
 - Very fast, comparable to [MessagePackCSharp](https://github.com/neuecc/MessagePack-CSharp#messagepack-for-c-net-net-core-unity-xamarin)
-- Very small binary output (equal or smaller than MessagePack)
+- Very small binary output
 - *Full* support for circular references
 - *Full* support for polymorphism / inheritance / interfaces
 - Can serialize objects into parts as "ExtenalObjects" (very useful for usage with databases)
