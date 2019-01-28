@@ -71,7 +71,7 @@ Entries are in no particular order.
 - [ ] Allow overriding the used formatter per field. Not sure in what situations that'd be useful though, so not very high on the priority list...
 - [ ] Maybe use Span<> instead of byte arrays, is it possible/compatible with EnsureCapacity?
 - [ ] Use array pool, create a new api to help total beginners by managing buffers for them?
-- [ ] Improved string encoding performance
+- [ ] Improved string encoding performance when C# gets native Utf8 strings
 
 
 ### Done
