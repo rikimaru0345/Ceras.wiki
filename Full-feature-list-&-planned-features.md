@@ -47,9 +47,9 @@ Built-in support for many commonly used .NET types:
 - Can serialize `Type` itself and all derivatives of `MemberInfo` (`MethodInfo`, `MethodBase`, ...)
 - Serializes any `delegate`, `MulticastDelegate`, `System.Action<...>`, `System.Func<...>`, `event` (if you allow it! [limitations](https://github.com/rikimaru0345/Ceras/issues/11))
 - All other types are automatically supported: Ceras generates an optimized formatter at runtime for each unknown type it encounters automatically!
+- [All Unity3D types](https://github.com/rikimaru0345/Ceras/tree/master/src/Ceras.UnityAddon)
 
 - Some common type missing? Report it and I'll most likely add a formatter for it
-- Planned: Will include an (optional) set of formatters for Unity3D objects (almost done)
 
 
 
@@ -60,17 +60,14 @@ Entries are in no particular order.
 
 - [ ] Some sort of log that tells you exactly what members are included in the serialization and why, and why the excluded ones are excluded, and what Ceras has tried to determine inclusion/exclusion. Maybe something like `ceras.GetMemberInclusionLog(typeof(MyType));`
 - [ ] "Serialization Constructors" for immutable collections (also supporting private static methods for construction)
-- [ ] Performance comparisons beyond simple micro benchmarks
 - [ ] Better exceptions (specific types per for each exception so they can be individually caught)
 - [ ] Wider range of unit tests instead of manual test cases / debug asserts
 - [ ] Use [FastExpressionCompiler](https://github.com/dadhi/FastExpressionCompiler) when all its bugs are fixed
-- [ ] Optional set of formatters for Unity3D (almost done)
 - [ ] Override formatter per-member (aka `[Formatter(...)]` attribute)
 - [ ] Built-in LZ4 and GZip(Zlib) support, including support for Sync-Flush (especially useful for networking scenarios)
 - [ ] Serialize/Deserialize callbacks. When a user-object has a `OnSerialize()` or `OnDeserialize()` method Ceras should call it. Or maybe support any sort of method with some attribute that users can place? 
 - [ ] It would be really cool to support the "capacity-constructor" for List<>, Dictionary<> etc... Shouldn't even be that hard to do and improve performance somewhat when dealing with large collections.
 - [ ] VersionTolerance could be optimized a bit (if anyone even needs that). We could have settings for the field-size-prefix; or maybe also allow changing the type of a field/property and allow the user to provide some sort of converter. We could also embed a hash per schema and skip reading it when we already have that schema (which improves reading speed)
-- [ ] Allow specifying something like [MaxStringLength(...)] or so for strings and all collections to protect against malicious data (probably interesting for networking scenarios).
 - [ ] Allow overriding the used formatter per field. Not sure in what situations that'd be useful though, so not very high on the priority list...
 - [ ] Maybe use Span<> instead of byte arrays, is it possible/compatible with EnsureCapacity?
 - [ ] Use array pool, create a new api to help total beginners by managing buffers for them?
@@ -78,6 +75,10 @@ Entries are in no particular order.
 
 
 ### Done
+- [x] Capacity constructors, making use of the `new List<T>(capacity)` overload when deserializing List<>, Dictionary<>, ...
+- [x] Hand-crafted Formatters for all common Unity3D types
+- [x] Configurable size/length limits for strings, arrays, collections; to protect against malicious data (interesting for networking scenarios).
+- [x] Performance comparisons beyond simple micro benchmarks
 - [x] Handling for `readonly` fields
 - [x] .NET standard build target
 - [x] Making Ceras available as a nuget package
