@@ -58,8 +58,11 @@ This list is quite long, I put pretty much every idea I have here (or ideas sugg
 If you urgently need any of those just let me know.
 Entries are in no particular order.
 
-- [ ] Some sort of log that tells you exactly what members are included in the serialization and why, and why the excluded ones are excluded, and what Ceras has tried to determine inclusion/exclusion. Maybe something like `ceras.GetMemberInclusionLog(typeof(MyType));`
+- [ ] Full support to serialize Expression-Trees `System.Linq.Expressions.*` (currently WIP...)
+- [ ] Open up delegate serialization more to allow instance-bound delegates as well (configurable through a setting and Off by default of course, since that stuff can be pretty dangerous :P !) (almost done)
 - [ ] "Serialization Constructors" for immutable collections (also supporting private static methods for construction)
+
+- [ ] Some sort of log that tells you exactly what members are included in the serialization and why, and why the excluded ones are excluded, and what Ceras has tried to determine inclusion/exclusion. Maybe something like `ceras.GetMemberInclusionLog(typeof(MyType));`
 - [ ] Better exceptions (specific types per for each exception so they can be individually caught)
 - [ ] Wider range of unit tests instead of manual test cases / debug asserts
 - [ ] Use [FastExpressionCompiler](https://github.com/dadhi/FastExpressionCompiler) when all its bugs are fixed
