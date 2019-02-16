@@ -41,11 +41,12 @@
 # Built-in types
 Built-in support for many commonly used .NET types:
 - Primitives(`int`, `string`, ...), `Enum`
-- Any type that implements `ICollection<>`: so `List<>`, `Dictionary<,>`, ... 
+- Any type that implements `ICollection<>`: so `List<>`, `Dictionary<,>`, but also `ReadonlyCollection<>` and its derivatives!
 - Pretty much all commonly used BCL types: `decimal`, `DateTime`, `TimeSpan`, `DateTimeOffset`, `Guid`, `Array[]`, `KeyValuePair<,>`, `Nullable<>`, `BitVector32`, `BigInteger`, `Tuple<>`, `ValueTuple<>`, many more...
+- Expression Trees: All types in `System.Linq.Expressions.*`!
 - Full support for generic types
 - Can serialize `Type` itself and all derivatives of `MemberInfo` (`MethodInfo`, `MethodBase`, ...)
-- Serializes any `delegate`, `MulticastDelegate`, `System.Action<...>`, `System.Func<...>`, `event` (if you allow it! [limitations](https://github.com/rikimaru0345/Ceras/issues/11))
+- Serializes `delegate`, `MulticastDelegate`, `System.Action<...>`, `System.Func<...>`, `event` (if you allow it! [limitations](https://github.com/rikimaru0345/Ceras/issues/11))
 - All other types are automatically supported: Ceras generates an optimized formatter at runtime for each unknown type it encounters automatically!
 - [All Unity3D types](https://github.com/rikimaru0345/Ceras/tree/master/src/Ceras.UnityAddon)
 
@@ -58,7 +59,6 @@ This list is quite long, I put pretty much every idea I have here (or ideas sugg
 If you urgently need any of those just let me know.
 Entries are in no particular order.
 
-- [ ] Full support to serialize Expression-Trees `System.Linq.Expressions.*` (currently WIP...)
 - [ ] Open up delegate serialization more to allow instance-bound delegates as well (configurable through a setting and Off by default of course, since that stuff can be pretty dangerous :P !) (almost done)
 - [ ] "Serialization Constructors" for immutable collections (also supporting private static methods for construction)
 
@@ -78,6 +78,8 @@ Entries are in no particular order.
 
 
 ### Done
+- [x] Support `ReadonlyCollection<>`
+- [x] Full support to serialize Expression-Trees `System.Linq.Expressions.*` (currently WIP...)
 - [x] Capacity constructors, making use of the `new List<T>(capacity)` overload when deserializing List<>, Dictionary<>, ...
 - [x] Hand-crafted Formatters for all common Unity3D types
 - [x] Configurable size/length limits for strings, arrays, collections; to protect against malicious data (interesting for networking scenarios).
