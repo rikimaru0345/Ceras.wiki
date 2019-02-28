@@ -1,5 +1,5 @@
 
-# Features
+# Features ([& supported types](https://github.com/rikimaru0345/Ceras/wiki/Full-feature-list-&-planned-features#built-in-types))
 
 ## Major Features
 - Very fast, comparable to [MessagePackCSharp](https://github.com/neuecc/MessagePack-CSharp#messagepack-for-c-net-net-core-unity-xamarin)
