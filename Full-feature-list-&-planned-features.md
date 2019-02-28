@@ -49,6 +49,8 @@ Built-in support for many commonly used .NET types:
 - Serializes `delegate`, `MulticastDelegate`, `System.Action<...>`, `System.Func<...>`, `event` (if you allow it! [limitations](https://github.com/rikimaru0345/Ceras/issues/11))
 - All other types are automatically supported: Ceras generates an optimized formatter at runtime for each unknown type it encounters automatically!
 - [All Unity3D types](https://github.com/rikimaru0345/Ceras/tree/master/src/Ceras.UnityAddon)
+- `System.Drawing.Bitmap` and `Color`
+- `System.Collections.Immutable.*` through the [addon nuget package](https://www.nuget.org/packages/Ceras.ImmutableCollections/)
 
 - Some common type missing? Report it and I'll most likely add a formatter for it
 
