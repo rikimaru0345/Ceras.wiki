@@ -61,25 +61,26 @@ This list is quite long, I put pretty much every idea I have here (or ideas sugg
 If you urgently need any of those just let me know.
 Entries are in no particular order.
 
-- [ ] Open up delegate serialization more to allow instance-bound delegates as well (configurable through a setting and Off by default of course, since that stuff can be pretty dangerous :P !) (almost done)
-- [ ] "Serialization Constructors" for immutable collections (also supporting private static methods for construction)
 
-- [ ] Some sort of log that tells you exactly what members are included in the serialization and why, and why the excluded ones are excluded, and what Ceras has tried to determine inclusion/exclusion. Maybe something like `ceras.GetMemberInclusionLog(typeof(MyType));`
 - [ ] Better exceptions (specific types per for each exception so they can be individually caught)
-- [ ] Wider range of unit tests instead of manual test cases / debug asserts
 - [ ] Use [FastExpressionCompiler](https://github.com/dadhi/FastExpressionCompiler) when all its bugs are fixed
 - [ ] Override formatter per-member (aka `[Formatter(...)]` attribute)
 - [ ] Built-in LZ4 and GZip(Zlib) support, including support for Sync-Flush (especially useful for networking scenarios)
 - [ ] Serialize/Deserialize callbacks. When a user-object has a `OnSerialize()` or `OnDeserialize()` method Ceras should call it. Or maybe support any sort of method with some attribute that users can place? 
-- [ ] It would be really cool to support the "capacity-constructor" for List<>, Dictionary<> etc... Shouldn't even be that hard to do and improve performance somewhat when dealing with large collections.
-- [ ] VersionTolerance could be optimized a bit (if anyone even needs that). We could have settings for the field-size-prefix; or maybe also allow changing the type of a field/property and allow the user to provide some sort of converter. We could also embed a hash per schema and skip reading it when we already have that schema (which improves reading speed)
 - [ ] Allow overriding the used formatter per field. Not sure in what situations that'd be useful though, so not very high on the priority list...
 - [ ] Maybe use Span<> instead of byte arrays, is it possible/compatible with EnsureCapacity?
-- [ ] Use array pool, create a new api to help total beginners by managing buffers for them?
 - [ ] Improved string encoding performance when C# gets native Utf8 strings
 
 
 ### Done
+- [x] Support for IL2CPP for Unity (`AotMode` + generator tool to write formatters for all user-types automatically)
+- [x] Wider range of unit tests instead of manual test cases / debug asserts
+- [x] Some sort of log that tells you exactly what members are included in the serialization and why, and why the excluded ones are excluded, and what Ceras has tried to determine inclusion/exclusion. Maybe something like `ceras.GenerateSerializationDebugReport(typeof(MyType));`
+- [x] It would be really cool to support the "capacity-constructor" for List<>, Dictionary<> etc... Shouldn't even be that hard to do and improve performance somewhat when dealing with large collections.
+- [x] VersionTolerance could be optimized a bit (if anyone even needs that). We could have settings for the field-size-prefix; or maybe also allow changing the type of a field/property and allow the user to provide some sort of converter. We could also embed a hash per schema and skip reading it when we already have that schema (which improves reading speed)
+- [x] Use array pool, create a new api to help total beginners by managing buffers for them?
+- [x] "Serialization Constructors" for immutable collections (also supporting private static methods for construction)
+- [x] Open up delegate serialization more to allow instance-bound delegates as well (configurable through a setting and Off by default of course, since that stuff can be pretty dangerous :P !)
 - [x] Support `ReadonlyCollection<>`
 - [x] Full support to serialize Expression-Trees `System.Linq.Expressions.*` (currently WIP...)
 - [x] Capacity constructors, making use of the `new List<T>(capacity)` overload when deserializing List<>, Dictionary<>, ...
