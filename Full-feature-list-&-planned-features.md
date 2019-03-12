@@ -9,28 +9,35 @@
 - Can serialize objects into parts as "ExtenalObjects" (very useful for usage with databases)
 
 ## Other Features
-- Can serialize Fields, Properties, and even `readonly` fields (Check out the [**Tutorial**](https://github.com/rikimaru0345/Ceras/blob/master/samples/LiveTesting/Tutorial.cs) to see all the different configuration options, and [Feature Demos/Tests](https://github.com/rikimaru0345/Ceras/blob/master/samples/LiveTesting/Program.cs) for readonly handling (check the ReadonlyTest() method) )
-  - `ShouldSerialize` Callback > Member-Attribute > Class-Attribute > Global Default
-- No need to place attributes on members to make member-ordering "stable" across platforms!
+- Serialize Fields, Properties, and even `readonly` fields (Check out the [**Tutorial**](https://github.com/rikimaru0345/Ceras/blob/master/samples/LiveTesting/Tutorial.cs) to see all the different configuration options, and [Feature Demos/Tests](https://github.com/rikimaru0345/Ceras/blob/master/samples/LiveTesting/Program.cs) for readonly handling (check the ReadonlyTest() method) )
+  - TypeConfig -> Member-Attribute -> Class-Attribute -> Global Default
+- Can serialize static classes and static variables: `ceras.Advanced.SerializeStatic(type);`
+- [Full support for Unity, IL2CPP, UWP, iOS](https://github.com/rikimaru0345/Ceras/wiki/Unity-IL2CPP-(iOS-and-AOT))
+- Attribute Free
+  - You're never forced to place any sort of `[Key]` or `[Order]` attributes or anything like that
+  - Ceras has [many attributes](https://github.com/rikimaru0345/Ceras/blob/master/src/Ceras/Attributes/CerasAttributes.cs) that you *can* use if you want to.
   - Fields/Props are ordered by a combination of name + type-name + declaring type name + element type + ... which means you **never** have to manually add something like `[Order]` or `[Key]` attributes to your classes.
+- Debug Report
+  - For when you're not sure if/why some field/prop got included or not
+  - Use `ceras.GenerateSerializationDebugReport(type)` to get a report explaining how Ceras will handle the given type, contains information about the used formatter, serialized members, and reasons for inclusion/exclusion.
 - Efficient:
   - By default no type-, versioning-, or other meta-data is written, only what is strictly needed.
   - Utilizes both VarInt & Zig-Zag encoding (example: values up to 128 only take 1 byte instead of 4...)
   - Encodes type-information in 0 or 1 byte in most cases
    - If the type already matches no types are written at all (vast majority of cases)
-   - KnownTypes are encoded as 1 byte
-   - Ceras can dynamically learns new/unknown types while serializing (if you allow it). New types are written once in compressed form, thus automatically becoming a known type.
-   - No slowdown through type lookups! (except for polymorphic types of course)
-- Can serialize in parts. You want to save your `Monster`, `Spell`, and `Player` objects each into their own file, but they all reference each other in many ways? No problem at all! Ceras can automatically split and reassemble entire object-graphs for you. And it's pretty easy: see `IExternalRootObject`
+   - KnownTypes only use 1 byte (if the type needs to be written at all)
+   - Ceras can dynamically learn new/unknown types while serializing (if activated)
+   - No type lookups! (except for polymorphic types obviously)
+- Splitting: Want to save your `Monster`, `Spell`, and `Player` objects each into their own file, but they all reference each other in many ways? No problem! Using `IExternalRootObject` you can easily split out objects
 - No allocations
-  - Generates no "garbage" (garbage-collector pressure) by recycling all internal objects.
+  - Recycles all internal objects, so it generates no "garbage" (garbage-collector pressure)
   - Integrates with user object-pools as well with `ObjectFactory` and `DiscardObject` methods. Especially useful for use as a network protocol or in games so Ceras will not allocate new user-objects and instead get them from your pools.
   - Recycles serialization buffers (just pass in the buffer by ref)
 - Can overwrite objects you already have (by using the `Deserialize(ref existingObject)` method). Works even when an object already contains references to wrong types, Ceras will optionally use your `DiscardObject`-Method then. (can be used to eliminate allocations/GC pressure).
 - Advanced caching settings to remember objects and typing information over multiple serialization calls to save even more space
 - Can be used as [a very efficient binary network protocol](https://www.rikidev.com/networking-with-ceras-part-1/)
 - Can generate a checksum of all types, fields, attributes, ... which can be used to ensure binary compatability (very useful for networking where you want to check if the server/client are using the same protocol...)
-- [Very easy to add new Formatters](https://www.rikidev.com/extending-ceras-with-a-custom-formatter/)
+- [Creating a custom `IFormatter` is very easy](https://www.rikidev.com/extending-ceras-with-a-custom-formatter/)
   - Ceras has its own DI system to make writing a custom formatter as smooth as possible, simply declare a `public IFormatter<Bla> BlaFormatter;` and Ceras will automatically inject it.
 - Easy configuration of your own types through attributes (`[MemberConfig]`, `[Ignore]`, `[Include]`, ...)
 - Fully automatic version tolerance. Simply turn on `.VersionTolerance` in the settings to let Ceras embedd schema information, so when you change your objects, Ceras can still load older data. Supports all changes: adding / renaming / reordering / deleting members.
@@ -39,20 +46,23 @@
 - Helpful exceptions: All exceptions Ceras throws contain reasons why something went wrong and what to do about it. 
 
 # Built-in types
-Built-in support for many commonly used .NET types:
-- Primitives(`int`, `string`, ...), `Enum`
-- Any type that implements `ICollection<>`: so `List<>`, `Dictionary<,>`, but also `ReadonlyCollection<>` and its derivatives!
-- Pretty much all commonly used BCL types: `decimal`, `DateTime`, `TimeSpan`, `DateTimeOffset`, `Guid`, `Array[]`, `KeyValuePair<,>`, `Nullable<>`, `BitVector32`, `BigInteger`, `Tuple<>`, `ValueTuple<>`, many more...
-- Expression Trees: All types in `System.Linq.Expressions.*`!
-- Full support for generic types
-- Can serialize `Type` itself and all derivatives of `MemberInfo` (`MethodInfo`, `MethodBase`, ...)
-- Serializes `delegate`, `MulticastDelegate`, `System.Action<...>`, `System.Func<...>`, `event` (if you allow it! [limitations](https://github.com/rikimaru0345/Ceras/issues/11))
-- All other types are automatically supported: Ceras generates an optimized formatter at runtime for each unknown type it encounters automatically!
-- [All Unity3D types](https://github.com/rikimaru0345/Ceras/tree/master/src/Ceras.UnityAddon)
-- `System.Drawing.Bitmap` and `Color`
-- `System.Collections.Immutable.*` through the [addon nuget package](https://www.nuget.org/packages/Ceras.ImmutableCollections/)
 
-- Some common type missing? Report it and I'll most likely add a formatter for it
+Built-in support for almost everything:
+
+- Primitives(`int`, `string`, ...), `Enum`
+- All commonly used types from the C# base-class-library: `decimal`, `DateTime`, `TimeSpan`, `DateTimeOffset`, `Guid`, `Array[]`, `KeyValuePair<,>`, `Nullable<>`, `BitVector32`, `BigInteger`, `Tuple<>`, `ValueTuple<>`, ...
+- Anything that implements `ICollection<>`: so `List<>`, `Dictionary<,>`, ... Also `ReadonlyCollection<>` and its derivatives!
+- [NuGet package for `System.Collections.Immutable.*`](https://www.nuget.org/packages/Ceras.ImmutableCollections/)
+- Expression Trees: All types in `System.Linq.Expressions.*`!
+- Can serialize the `Type`-Type itself and all derivatives of `MemberInfo` (`MethodInfo`, `MethodBase`, ...)
+   - Full support for closed, open, and half-open generic type and even MethodInfos
+- Can serialize `delegate`, `MulticastDelegate`, `System.Action<...>`, `System.Func<...>`, ... (if activated in the config)
+- Ceras uses dynamic code generation to support any new/user-type
+- [Support for types in UnityEngine.*](https://github.com/rikimaru0345/Ceras/tree/master/src/Ceras.UnityAddon)
+- `System.Drawing.Bitmap` and `Color`
+
+
+Something missing? Just [open an issue](https://github.com/rikimaru0345/Ceras/issues)! :smile: 
 
 
 
@@ -64,7 +74,6 @@ Entries are in no particular order.
 
 - [ ] Better exceptions (specific types per for each exception so they can be individually caught)
 - [ ] Use [FastExpressionCompiler](https://github.com/dadhi/FastExpressionCompiler) when all its bugs are fixed
-- [ ] Override formatter per-member (aka `[Formatter(...)]` attribute)
 - [ ] Built-in LZ4 and GZip(Zlib) support, including support for Sync-Flush (especially useful for networking scenarios)
 - [ ] Serialize/Deserialize callbacks. When a user-object has a `OnSerialize()` or `OnDeserialize()` method Ceras should call it. Or maybe support any sort of method with some attribute that users can place? 
 - [ ] Allow overriding the used formatter per field. Not sure in what situations that'd be useful though, so not very high on the priority list...
@@ -73,6 +82,7 @@ Entries are in no particular order.
 
 
 ### Done
+- [x] Allow overriding formatters: `config.ConfigType<...>().SetFormatter(...)`
 - [x] Support for IL2CPP for Unity (`AotMode` + generator tool to write formatters for all user-types automatically)
 - [x] Wider range of unit tests instead of manual test cases / debug asserts
 - [x] Some sort of log that tells you exactly what members are included in the serialization and why, and why the excluded ones are excluded, and what Ceras has tried to determine inclusion/exclusion. Maybe something like `ceras.GenerateSerializationDebugReport(typeof(MyType));`
