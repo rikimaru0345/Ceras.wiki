@@ -71,16 +71,6 @@ This list is quite long, I put pretty much every idea I have here (or ideas sugg
 If you urgently need any of those just let me know.
 Entries are in no particular order.
 
-
-- [ ] Better exceptions (specific types per for each exception so they can be individually caught)
-- [ ] Use [FastExpressionCompiler](https://github.com/dadhi/FastExpressionCompiler) when all its bugs are fixed
-- [ ] Built-in LZ4 and GZip(Zlib) support, including support for Sync-Flush (especially useful for networking scenarios)
-- [ ] Serialize/Deserialize callbacks. When a user-object has a `OnSerialize()` or `OnDeserialize()` method Ceras should call it. Or maybe support any sort of method with some attribute that users can place? 
-- [ ] Allow overriding the used formatter per field. Not sure in what situations that'd be useful though, so not very high on the priority list...
-- [ ] Maybe use Span<> instead of byte arrays, is it possible/compatible with EnsureCapacity?
-- [ ] Improved string encoding performance when C# gets native Utf8 strings
-
-
 ### Done
 - [x] Allow overriding formatters: `config.ConfigType<...>().SetFormatter(...)`
 - [x] Support for IL2CPP for Unity (`AotMode` + generator tool to write formatters for all user-types automatically)
@@ -103,4 +93,15 @@ Entries are in no particular order.
 - [x] Automatic release builds
 - [x] Automatic version tolerance can now be enabled through config. `config.VersionTolerance = VersionTolerance.AutomaticEmbedded;`. More options will follow in the future including manual version tolerance if you want to go the extra mile to optimize your code. 
 - [x] Ceras supports fields **and properties** now, checkout the `tutorial.cs` file to see all the ways to configure what gets serialized
+
+### Future / on request
+- [ ] Better exceptions (specific types per for each exception so they can be individually caught)
+- [ ] Use [FastExpressionCompiler](https://github.com/dadhi/FastExpressionCompiler) when all its bugs are fixed
+- [ ] Built-in LZ4 and GZip(Zlib) support, including support for Sync-Flush (especially useful for networking scenarios)
+- [ ] Serialize/Deserialize callbacks. When a user-object has a `OnSerialize()` or `OnDeserialize()` method Ceras should call it. Or maybe support any sort of method with some attribute that users can place? 
+- [ ] Allow overriding the used formatter per field. Not sure in what situations that'd be useful though, so not very high on the priority list...
+- [ ] Maybe use Span<> instead of byte arrays, is it possible/compatible with EnsureCapacity?
+- [ ] Improved string encoding performance when C# gets native Utf8 strings
+
+
 
