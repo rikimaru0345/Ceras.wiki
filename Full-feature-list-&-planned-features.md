@@ -44,6 +44,8 @@
 - Ceras is fully "reentrant" meaning that the same serializer-instance can start a new nested serialization while the other one is still in progress. Very useful when dealing with `IExternalRootObject`s (simplifies your code a lot).
 - Support for readonly fields: Just set `ReadonlyFieldHandling.Members` and Ceras will populate the contents of objects in readonly fields. Or set `ReadonlyFieldHandling.ForcedOverwrite` to overwrite readonly field itself as well (using reflection). (Default is `Off` because readonly fields are very rarely serialized)
 - Helpful exceptions: All exceptions Ceras throws contain reasons why something went wrong and what to do about it. 
+- Serialization callbacks: Just put the `[OnAfterDeserialize]` attribute on a method. When Ceras has written all the fields/properties to the object your method will be called. (OnBeforeSerialize etc added when needed / on request)
+
 
 # Built-in types
 
@@ -93,12 +95,13 @@ Entries are in no particular order.
 - [x] Automatic release builds
 - [x] Automatic version tolerance can now be enabled through config. `config.VersionTolerance = VersionTolerance.AutomaticEmbedded;`. More options will follow in the future including manual version tolerance if you want to go the extra mile to optimize your code. 
 - [x] Ceras supports fields **and properties** now, checkout the `tutorial.cs` file to see all the ways to configure what gets serialized
+- [x] Serialize/Deserialize callbacks. Just put the `[OnAfterDeserialize]` attribute on a method. When Ceras has written all the fields/properties to the object your method will be called. More attributes (like OnBeforeDeserialize or whatever) can be easily added, just open an issue on github :) 
+
 
 ### Future / on request
 - [ ] Better exceptions (specific types per for each exception so they can be individually caught)
 - [ ] Use [FastExpressionCompiler](https://github.com/dadhi/FastExpressionCompiler) when all its bugs are fixed
 - [ ] Built-in LZ4 and GZip(Zlib) support, including support for Sync-Flush (especially useful for networking scenarios)
-- [ ] Serialize/Deserialize callbacks. When a user-object has a `OnSerialize()` or `OnDeserialize()` method Ceras should call it. Or maybe support any sort of method with some attribute that users can place? 
 - [ ] Allow overriding the used formatter per field. Not sure in what situations that'd be useful though, so not very high on the priority list...
 - [ ] Maybe use Span<> instead of byte arrays, is it possible/compatible with EnsureCapacity?
 - [ ] Improved string encoding performance when C# gets native Utf8 strings
