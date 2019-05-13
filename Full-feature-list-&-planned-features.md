@@ -54,10 +54,13 @@ Built-in support for almost everything:
 - Primitives(`int`, `string`, ...), `Enum`
 - All commonly used types from the C# base-class-library: `decimal`, `DateTime`, `TimeSpan`, `DateTimeOffset`, `Guid`, `Array[]`, `KeyValuePair<,>`, `Nullable<>`, `BitVector32`, `BigInteger`, `Tuple<>`, `ValueTuple<>`, ...
 - Anything that implements `ICollection<>`: so `List<>`, `Dictionary<,>`, ... Also `ReadonlyCollection<>` and its derivatives!
+- Multidimensional arrays `T[,]`, `T[,,]`, ...
 - [NuGet package for `System.Collections.Immutable.*`](https://www.nuget.org/packages/Ceras.ImmutableCollections/)
 - Expression Trees: All types in `System.Linq.Expressions.*`!
-- Can serialize the `Type`-Type itself and all derivatives of `MemberInfo` (`MethodInfo`, `MethodBase`, ...)
-   - Full support for closed, open, and half-open generic type and even MethodInfos
+- Can serialize the full CLR type system
+   - Can serialize the `Type`-Type itself
+   - All derivatives of `MemberInfo` (`FieldInfo`, `MethodInfo`, `ConstructorInfo`, `MethodBase`, ...)
+   - Full support for closed, open, and half-open generic types and even MethodInfos
 - Can serialize `delegate`, `MulticastDelegate`, `System.Action<...>`, `System.Func<...>`, ... (if activated in the config)
 - Ceras uses dynamic code generation to support any new/user-type
 - [Support for types in UnityEngine.*](https://github.com/rikimaru0345/Ceras/tree/master/src/Ceras.UnityAddon)
