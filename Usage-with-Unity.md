@@ -28,17 +28,11 @@ Create a new folder named "Ceras" in your "Assets" folder and put the Ceras libr
 # IL2CPP
 
 In AoT scenarios Ceras can not generate any dynamic code.
-To disable all (most?) dynamic code generation and replace it with other alternatives,
-you need to set the the following setting in the config
+But Ceras has special support for this so you won't be missing any features.
+Read the guide here:
 
-  config.Advanced.AotMode = AotMode.Enabled;
+## [Full Ceras + Unity IL2CPP Guide](https://github.com/rikimaru0345/Ceras/wiki/Unity-IL2CPP-(iOS-and-AOT))
 
-You also need the link.xml file because Ceras finds and uses a ton of its own functions indirectly (through reflection).
-
-Support for IL2CPP is work in progress, so if you're sending network packets (structs), you'll be mostly fine.
-If you are serializing any reference types though, you'll probably have to write custom formatters for them.
-There are two alternatives in the works for that though: A reflection-based dynamic formatter (which is slow),
-or pre-generating all used formatters using an external tool (currently work in progress).
 
 If you're experienced with IL2CPP and its nuances, send me a message! :)
 
