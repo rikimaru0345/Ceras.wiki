@@ -1,5 +1,5 @@
 - You're using Ceras as a <b><a href="https://www.rikidev.com/networking-with-ceras-part-1/">network protocol</a></b>?
-- Or looking for ways to make your serialization <b>more efficient</b>?
+- Or just trying to make serialization <b>more efficient</b>? :zap: 
 
 Then you're looking for `config.KnownTypes`!
 
@@ -148,7 +148,13 @@ var data = ceras.Serialize(mySpells);
 When you want to your list again, Ceras needs to know the type of each individual entry in the list.
 <p>Otherwise how would it know whether to read one or two ints?? After all the data is packed as tightly as possible and contains only the bare minimum.</p>
 
+## Alternative to `KnownTypes` -> `ITypeBinder`
 
+If you want to keep the type names but maybe just want to shorten or otherwise customize them, you can implement `ITypeBinder` and use it in your SerializerConfig.
+
+Implementing the interface is super simple, all it is doing is converting a given `Type` to a `string` (which will be written to the binary) and the same thing in reverse (finding/resolving a `Type` from a given `string`).
+
+If you're not sure about something you can always take a look at the source code (seeing how the default TypeBinder is implemented) or just open an issue and ask :smile: 
 
 
 
