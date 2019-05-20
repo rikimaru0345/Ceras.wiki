@@ -9,6 +9,8 @@ Here are things you can do, (todo: write some examples for everything as well)
 
 - When deserializing always try to reuse objects. Use the `Deserialize(ref T existingObject)` method whenever possible. Obviously sometimes that's not possible when you actually want 'new' objects, but if you're for example just receiving network packets, then reusing them is a very good idea.
 
+- Make use of `config.KnownTypes` and `ceras.ProtocolChecksum` is **really easy**. Even if your serialization has nothing to do with sending messages over the net `KnownTypes` can definitely still improve performance! Read the [Type Encoding Guide](https://github.com/rikimaru0345/Ceras/wiki/Type-Encoding).
+
 - If you are concerned about allocations and GC-pressure (and if you're using Unity or creating any other high-performance application you should be!) then take a look at `config.ObjectFactory` and `config.DiscardObject`. Implement your own pool for your objects, there's a tutorial step for that as well that shows how to do it.
 
 - Avoid boxing! (Read up on boxing and value-types if you don't know what that means)
@@ -36,8 +38,6 @@ Some things to look out for / keep in mind:
 - Hot-swapping the SchemaFormatter of a value type in a reference-object is not supported yet. It's a rare scenario, so if you need it open an issue and describe what you're doing. There are workarounds for it as well.
 
 - Serializing delegates (Action, Func, ...) is not supported because its [absolutely insane to do](https://github.com/rikimaru0345/Ceras/issues/11). You could possibly serialize delegates to static methods without any problems, but serialization of lambda-expressions is where things get super-complicated. If you have need for this contact me and we'll figure it out.
-
-- When using Ceras in a networking scenario, definitely make use of `.KnownTypes` and `ceras.ProtocolChecksum` (send the checksum when connecting and compare).
 
 - Ceras uses `.Equals()` and `.GetHashCode` on your objects, so if you have overriden them, make sure they are implemented correctly! So called 'degenerate' cases for GetHashCode can pretty much kill performance.
 
