@@ -6,13 +6,19 @@
 There are a lot of things you can do to optimize performance.
 Here are things you can do, (todo: write some examples for everything as well)
 
-- Always use the `Serialize(ref byte[], ...)` method instead of the one that returns a byte-array. If Ceras has to create a byte array for you that is exactly the right size then there's no other way than to allocate a new array after serialization and copy everything over. That takes time, so avoid it.
+- Always use the `int Serialize(ref byte[], ...)` method instead of the one that returns a byte-array. If Ceras has to create a byte array for you that is exactly the right size then there's no other way than to allocate a new array after serialization and copy everything over. That takes time, so avoid it.
 
-- You should always reuse the byte-array you're passing to `Serialize()`. Allocating a new array is very wasteful. You can pass in `null` as well and Ceras will allocate an optimally sized buffer (so pretty large). That optimally uses the CPU cache and reduces the amount of re-allocations needed.
+- You should always reuse the byte-array you're passing to `Serialize()`. Allocating a new array is very wasteful (see note at bottom). Optionally you can also pass in `null`, so Ceras will allocate a buffer with the optimal size for you (where as optimal means "optimal for the CPU", so pretty large, 4KB-64KB). That way the amount of re-allocations is minimized.
 
 - When deserializing always try to reuse objects. Use the `Deserialize(ref T existingObject)` method whenever possible. Obviously sometimes that's not possible when you actually want 'new' objects, but if you're for example just receiving network packets, then reusing them is a very good idea.
 
 - If you are concerned about allocations and GC-pressure (and if you're using Unity or creating any other high-performance application you should be!) then take a look at `config.ObjectFactory` and `config.DiscardObject`. Implement your own pool for your objects, there's a tutorial step for that as well that shows how to do it.
+
+- Avoid boxing! (Read up on boxing and value-types if you don't know what that means)
+
+- Use "blittable" types if you can, so Ceras can use its so called "ReinterpretFormatter" which is **really** fast. You can expect speedups on the order of 10-20x! [(More Info)](https://github.com/rikimaru0345/Ceras/wiki/Blittable-Types)
+
+- Prefer concrete classes over dictionaries! Let's assume for example you're serializing something like a `Dictionary<string, object>` and you know it will always contain the same keys (like `{ x:4, y:3, name: "test" }`), then you should consider creating a concrete class for it instead (like `class Thing { int x; int y; string name; }`).
 
 
 ## Pitfalls
@@ -38,3 +44,7 @@ Some things to look out for / keep in mind:
 
 - Ceras uses `.Equals()` and `.GetHashCode` on your objects, so if you have overriden them, make sure they are implemented correctly! So called 'degenerate' cases for GetHashCode can pretty much kill performance.
 
+
+
+
+(\*) Note: The allocation itself is not wasteful. But allocating a byte-array, using it, and then just throwing it away is wasteful because it puts pressure on the garbage collector (more stuff to clean up).
