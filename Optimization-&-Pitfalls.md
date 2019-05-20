@@ -1,6 +1,3 @@
-**placeholder - need to nicely format this document when I get some time...**
-
-
 
 ## Optimization
 There are a lot of things you can do to optimize performance.
