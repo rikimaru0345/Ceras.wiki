@@ -11,6 +11,10 @@ Here are things you can do, (todo: write some examples for everything as well)
 
 - Make use of `config.KnownTypes` and `ceras.ProtocolChecksum` is **really easy**. Even if your serialization has nothing to do with sending messages over the net `KnownTypes` can definitely still improve performance! Read the [Type Encoding Guide](https://github.com/rikimaru0345/Ceras/wiki/Type-Encoding).
 
+- One of Ceras' special features is that it preserves references, meaning it can correctly handle "reference loops" (for example two objects referencing each other). You can set `config.PreserveReferences = false;` to disable this feature for a notable performance boost!
+
+- Ceras can apply special optimizations for fields/properties where the type is `sealed`. (Make sure the field/prop is actually defined using the sealed type. Something like `ISomeInterface myField = new SealedClass();` will not work.)
+
 - If you are concerned about allocations and GC-pressure (and if you're using Unity or creating any other high-performance application you should be!) then take a look at `config.ObjectFactory` and `config.DiscardObject`. Implement your own pool for your objects, there's a tutorial step for that as well that shows how to do it.
 
 - Avoid boxing! (Read up on boxing and value-types if you don't know what that means)
