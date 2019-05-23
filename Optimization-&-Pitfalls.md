@@ -24,11 +24,13 @@ Here are things you can do, (todo: write some examples for everything as well)
 - Prefer concrete classes over dictionaries! Let's assume for example you're serializing something like a `Dictionary<string, object>` and you know it will always contain the same keys (like `{ x:4, y:3, name: "test" }`), then you should consider creating a concrete class for it instead (like `class Thing { int x; int y; string name; }`).
 
 
-## Pitfalls
+## General Tips
 Some things to look out for / keep in mind:
 
 - The type you serialize must exactly match the one you deserialize with again! What does that mean? It means if you do  `ceras.Serialize(myObject);` then you are actually calling `ceras.Serialize<MyObjectType>(myObject);` so that means when deserializing you **must** use the same type, like this: `ceras.Deserialize<MyObjectType>(...);`. You can not use `<MyObjectType>` for serialization and `<object>` for deserialization, because they have to be the same. When in doubt you can just always use `<object>` though! So that means you could just: `ceras.Serialize<object>(myObject);` and then `ceras.Deserialize<object>(...);` that would work, but is somewhat less efficient than using the specific types directly.
 
+
+- Some of your members are not getting serialized? No clue why and what's going on? Call `ceras.GenerateSerializationDebugReport(type)` to get a detailed, easy to read, report about what members are included or not and why!
 
 - When using the VersionTolerance feature, you can't change types of fields. For example if you have a `public int Number;` and then later change it to `public float Number;` it will not work. Ceras supports removing, renaming, and adding new fields (or properties), but changing the type of an existing member will not work. If you need that feature let me know and I'll add it. 
 
