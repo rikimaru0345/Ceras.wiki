@@ -48,14 +48,19 @@ You can also just mix both ways as well, the generator will search for both attr
 
 - Compile your assembly
 - Run the generator: `AotGenerator.exe yourAssembly.dll outputSourceFile.cs`
-- Somewhere in your code call the code of the generated file: `GeneratedFormatters.UseFormatters(config);`
 
 Usage:
 - The **last argument** is always the full path of the output .cs file
 - All arguments except the last one are the assemblies you want it to scan.
 - You can input as many assemblies as you want (but at least one)
+## 4.) Use the formatters
 
-## 4.) "Byte-Code-Stripping"
+Somewhere in your code just call the code of the generated file: 
+```csharp
+GeneratedFormatters.UseFormatters(config);
+```
+
+## 5.) "Byte-Code-Stripping"
 > ***This part is only relevant to Unity***
 
 The Unity IL2CPP Compiler will try to reduce the assembly size by removing unused code - or at least **what it thinks** is unused code.
@@ -65,10 +70,10 @@ To do that simply add [the included `link.xml` file](https://github.com/rikimaru
 
 Check out the [Unity Docs](https://docs.unity3d.com/Manual/IL2CPP-BytecodeStripping.html) for more info about link.xml.
 
-## 5.) Done
+## 6.) Done
 If there's anything missing or not working, open an issue or join the discord server and send me a message.
 
 
 ### Future todo:
 - [ ] Add some sort of marker attribute to the generated formatters, so if the generator gets called twice, it will not skip over any types (thinking "that type isn't handled by DynamicFormater, guess we don't need to generate a Formatter for it!")
-- [ ] Let AppVeyor compile the AotGenerator.exe as well and make it available directly as a download (link here, and on the main readme)
+- [x] ~~Let AppVeyor compile the AotGenerator.exe as well and make it available directly as a download (link here, and on the main readme)~~ [Done, you can download the AotGenerator from AppVeyor now if you don't want to compile it yourself](https://ci.appveyor.com/project/rikimaru0345/ceras/build/artifacts)
