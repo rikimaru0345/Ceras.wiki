@@ -44,6 +44,9 @@ You can also just mix both ways as well, the generator will search for both attr
 > That means if you're using `CerasAutoGenConfig` you should **not** add the generated formatters to the config before returning it!
 
 
+Also, this is the time to really consider making your field/property types `sealed`.
+Both Unity's IL2CPP and Ceras can do some pretty big performance optimizations on variables that have a type that is known to be sealed. Note that this is about **variable** types, so for example having a field defined as `ISomeInterface` or `object` will prevent the optimization. The more variables are known to be sealed the better.
+
 ## 3.) Arguments
 
 - Compile your assembly
