@@ -43,7 +43,8 @@ Some things to look out for / keep in mind:
 
 - Hot-swapping the SchemaFormatter of a value type in a reference-object is not supported yet. It's a rare scenario, so if you need it open an issue and describe what you're doing. There are workarounds for it as well.
 
-- Serializing delegates (Action, Func, ...) is not supported because its [absolutely insane to do](https://github.com/rikimaru0345/Ceras/issues/11). You could possibly serialize delegates to static methods without any problems, but serialization of lambda-expressions is where things get super-complicated. If you have need for this contact me and we'll figure it out.
+- ~~Serializing delegates (Action, Func, ...) is not supported because its [absolutely insane to do](https://github.com/rikimaru0345/Ceras/issues/11). You could possibly serialize delegates to static methods without any problems, but serialization of lambda-expressions is where things get super-complicated. If you have need for this contact me and we'll figure it out.~~
+  Ceras now supports serializing delegates. You can enable this in the options. If you don't the exception will tell you exactly what to do when a delegate is encountered.
 
 - Ceras uses `.Equals()` and `.GetHashCode` on your objects, so if you have overriden them, make sure they are implemented correctly! So called 'degenerate' cases for GetHashCode can pretty much kill performance.
 
