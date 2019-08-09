@@ -1,3 +1,8 @@
+
+
+# This guide is out of date. Things are now much easier. I'll update the guide soon...
+
+
 # What?
 Ceras generates code at runtime for maximum performance, but on some platforms that' not possible:
 - Unity IL2CPP
