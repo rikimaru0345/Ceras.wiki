@@ -1,39 +1,53 @@
 # Ceras + Unity
 
-To use Ceras in Unity, just copy the library to your Unity project folder.
+To use Ceras in Unity you should always use the source code version. The easiest and most
+  comfortable way to get the code is by using Git (also makes updating very easy)
 
-### Get the library files
-To get the library you can either download the compiled assemblies from the CI system: https://ci.appveyor.com/project/rikimaru0345/ceras/build/artifacts
-or you can compile Ceras yourself (just clone the git repo)
+## 1. Clone Ceras repo from GitHub
+Use GitHub Desktop or a similar tool to clone Ceras.
 
-You'll probably want to use the version compiled for .NET 4.7 (folder name `net47`).
+## 2. Switch to 'master'
+In your git-tool of choice, make sure you're on the 'master' branch in git and not 'v5'!
 
-### Unity Addon
-Ceras also comes with a ["UnityAddon"](https://github.com/rikimaru0345/Ceras/blob/master/src/Ceras.UnityAddon), which basically just consists of two files:
-- The [Extension.cs file](https://github.com/rikimaru0345/Ceras/blob/master/src/Ceras.UnityAddon/Extension.cs) defines formatters for pretty much every relevant type in Unity (Vector3, Color, Bounds, Keyframe, ...)
-- The [link.xml file](https://github.com/rikimaru0345/Ceras/blob/master/src/Ceras.UnityAddon/link.xml) for use with IL2CPP.
+## 3. Copy folders
+Navigate to `Ceras/src/` and copy the following folders:
+   - `Ceras`
+   - `Ceras.AotGenerator` (only needed when using IL2CPP / AoT)
+   - `Ceras.UnityAddon`
+   - Leave the other two (`AotGeneratorApp` and `ImmutableCollections`).
+  
+Copy those folders into a Plugins folder in your Unity Project. You can also put them into a subfolder (so 'Plugins/CerasSerializer/' for example) if you want to to keep things more clean (which is what I do).
+   The complete path to one file (lets just take the Ceras.csproj file as an example) will look like this:
+   'Assets/Plugins/CerasSerializer/Ceras/Ceras.csproj'
 
-In order to use the unity formatters just add the following in your code:
+## 4. Delete previous compilations
+If you ran any of the Ceras projects from within VisualStudio in the past, then your project folders (Ceras, Ceras.AotGenerator, ...) will contain `/bin/` and `/obj/` folders, which you **should delete**!
+
+## 5. Use Unity Formatters
+In order to use formatters for unity (from the UnityAddon) for types like `Vector3` and so on, just add the following in your code:
 ```csharp
   var config = new SerializerConfig();
-  CerasUnityFormatters.ApplyToConfig(config);
+  CerasUnityFormatters.ApplyToConfig(config); // Formatters from the UnityExtension for Vector3 etc...
   var ceras = new CerasSerializer(config);
 ```
 
+## 6. Find 'EditorExtension.cs'.
+   - If you don't use IL2CPP: delete the `EditorExtension.cs` file.
+   - If you use IL2CPP the default path where the AotGenerator will save its source-code is 
+     `Assets/Scripts/CerasAotFormattersGenerated.cs`, but most people prefer to change this location.
 
-If you don't use IL2CPP then just copying over the Extensions.cs is all you need to do, otherwise keep reading.
 
-Create a new folder named "Ceras" in your "Assets" folder and put the Ceras library files (all .dll, .xml, ...) and the link.xml file into it. (again, link.xml is only needed when you're using IL2CPP)
 
 # IL2CPP
 
-In AoT scenarios Ceras can not generate any dynamic code.
-But Ceras has special support for this so you won't be missing any features.
-Read the guide here:
+```csharp
+// Also add this line when creating your SerializerConfig if you use IL2CPP
+GeneratedFormatters.UseFormatters(config);
+```
+
+In AoT scenarios (Unity IL2CPP for example) Ceras can not generate any dynamic code.
+But there's special support for this with a guide on it here:
 
 ## [Full Ceras + Unity IL2CPP Guide](https://github.com/rikimaru0345/Ceras/wiki/Unity-IL2CPP-(iOS-and-AOT))
-
-
-If you're experienced with IL2CPP and its nuances, send me a message! :)
 
 
