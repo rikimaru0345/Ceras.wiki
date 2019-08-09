@@ -1,5 +1,3 @@
-# Ceras + Unity
-
 To use Ceras in Unity you should always use the source code version. The easiest and most
   comfortable way to get the code is by using Git (also makes updating very easy)
 
