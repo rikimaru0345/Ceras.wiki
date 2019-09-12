@@ -34,12 +34,15 @@ But even if you only serialize stuff to write it to a file, you can still save a
 
 ## Should I just add all my types to KnownTypes?
 
-No! Don't just throw in everything!
-Only add types when you know that Ceras will eventually need to encode them.
-
-If you are unsure [scroll down to read about how and when Ceras writes a Type](#how-does-ceras-determine-how-a-type-gets-written)
+No! Don't just throw in everything! Only add types when you know that Ceras will eventually need to encode them.
 
 Adding types that will never be written (because they can always be inferred from the containing variable) will just reduce efficiency (even if just a little).
+
+If you are unsure what that means then [scroll down to read about how and when Ceras writes a Type](#how-does-ceras-determine-how-a-type-gets-written)
+
+As for security (in networking scenarios), adding more Types has no effect on vulnerability.
+For more information about security take a look at [the wiki page](https://github.com/rikimaru0345/Ceras/wiki/Safety-DoS-Exploits).
+
 
 ## Why is that important for networking?
 
