@@ -9,7 +9,7 @@
 - Can serialize objects into parts as "ExtenalObjects" (very useful for usage with databases)
 
 ## Other Features
-- Serialize Fields, Properties, and even `readonly` fields (Check out the [**Tutorial**](https://github.com/rikimaru0345/Ceras/blob/master/samples/LiveTesting/Tutorial.cs) to see all the different configuration options, and [Feature Demos/Tests](https://github.com/rikimaru0345/Ceras/blob/master/samples/LiveTesting/Program.cs) for readonly handling (check the ReadonlyTest() method) )
+- Serialize Fields, Properties, and even `readonly` fields (Check out the [**Tutorial**](https://github.com/rikimaru0345/Ceras/blob/master/src/Tutorial/Tutorial.cs) to see all the different configuration options, and [Feature Demos/Tests](https://github.com/rikimaru0345/Ceras/blob/master/samples/LiveTesting/Program.cs) for readonly handling (check the ReadonlyTest() method) )
   - TypeConfig -> Member-Attribute -> Class-Attribute -> Global Default
 - Can serialize static classes and static variables: `ceras.Advanced.SerializeStatic(type);`
 - [Full support for Unity, IL2CPP, UWP, iOS](https://github.com/rikimaru0345/Ceras/wiki/Unity-IL2CPP-(iOS-and-AOT))
